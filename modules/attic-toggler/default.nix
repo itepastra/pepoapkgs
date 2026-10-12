@@ -43,9 +43,10 @@ let
       }
 
       # whitelisted SSIDs
+      home_ssids=(${lib.escapeShellArgs cfg.homeSsids})
       is_home_ssid() {
-        local ssid="$1"
-        for s in ${lib.concatMapStringsSep " " lib.escapeShellArg cfg.homeSsids}; do
+        local ssid="$1" s
+        for s in "''${home_ssids[@]}"; do
           [ "$ssid" = "$s" ] && return 0
         done
         return 1
