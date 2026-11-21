@@ -203,12 +203,12 @@ in
         fi
 
         echo "Built: $store_path"
-        sudo attic push anemone "$store_path" --ignore-upstream-cache-filter
+        sudo NIX_REMOTE=daemon attic push anemone "$store_path" --ignore-upstream-cache-filter
 
         drv=$(nix path-info --derivation "$store_path")
         requisites=$(nix-store --query --requisites --include-outputs "$drv")
 
-        echo "$requisites" | sudo xargs attic push --ignore-upstream-cache-filter anemone
+        echo "$requisites" | sudo NIX_REMOTE=daemon xargs attic push --ignore-upstream-cache-filter anemone
       '')
       (pkgs.writeShellScriptBin "nix-shell-push" ''
         if [ -z "$IN_NIX_SHELL" ] && [ -z "$name" ]; then
@@ -233,7 +233,7 @@ in
           fi
         done)
 
-        echo "$requisites" | sort -u | sudo xargs attic push --ignore-upstream-cache-filter anemone
+        echo "$requisites" | sort -u | sudo NIX_REMOTE=daemon xargs attic push --ignore-upstream-cache-filter anemone
       '')
       (pkgs.writeShellScriptBin "nix-push" ''
         requisites=""
@@ -256,7 +256,7 @@ in
           exit 1
         fi
 
-        echo "$requisites" | sort -u | xargs sudo attic push --ignore-upstream-cache-filter anemone
+        echo "$requisites" | sort -u | sudo NIX_REMOTE=daemon xargs attic push --ignore-upstream-cache-filter anemone
       '')
     ];
 
