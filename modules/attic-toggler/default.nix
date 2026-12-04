@@ -329,6 +329,11 @@ in
       ];
       path = [ attic ];
 
+      # /nix/store is a read-only bind mount; without this, the embedded Nix
+      # tries to remount it writable (fails inside the unit's mount namespace).
+      # Go through the daemon instead.
+      environment.NIX_REMOTE = "daemon";
+
       # Never stop retrying, even if it crash-loops.
       unitConfig.StartLimitIntervalSec = 0;
 
