@@ -24,6 +24,7 @@ let
       iproute2
       networkmanager
       systemd
+      busybox
     ];
     text = ''
       CONF=/etc/nix/nix.conf.d/10-attic.conf
